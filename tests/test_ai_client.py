@@ -59,7 +59,6 @@ def test_review_code_string_uses_fake_client(monkeypatch: pytest.MonkeyPatch) ->
     fake_client = FakeClient()
 
     # Replace ai_client.get_client with a lambda that returns our fake client.
-    # Така не ни пука как е имплементирана get_client вътре.
     monkeypatch.setattr(ai_client, "get_client", lambda: fake_client)
 
     result = ai_client.review_code_string(
