@@ -36,3 +36,39 @@ simple-code-review-with-ai/
 └─ .gitignore
 └─ requirements.txt
 ```
+
+## 3. Configuration
+Set the OPENAI_API_KEY environment variable, for example on Windows:
+```bash
+set OPENAI_API_KEY=sk-...
+```
+Or use a .env file with python-dotenv if you prefer (not strictly required for this project).
+
+## 4. Usage
+Review a single Python file:
+```bash
+python src/review_file.py path\to\your_file.py
+```
+The tool will:
+ - Read the file contents
+ - Send it to the LLM for review
+ - Print a short summary and suggestions to the console
+
+## 5. Running tests
+Tests are written with pytest and do not call the real OpenAI API.
+Instead, they use a small fake client to validate logic and wiring.
+```bash
+pytest -vv
+```
+
+The tests include:
+
+- test_get_client_raises_without_api_key – ensures the tool fails fast if no API key is configured.
+- test_review_code_string_uses_provided_client – checks that review_code_string can work with an injected client and returns a predictable fake response.
+
+## 6. Notes and future ideas
+This project is intentionally small and pragmatic. Possible future extensions:
+- Structured JSON output for easier post-processing 
+- Severity levels (Minor / Major / Critical) in the review
+- HTML or Markdown report generation
+- Batch mode to review multiple files or directories
